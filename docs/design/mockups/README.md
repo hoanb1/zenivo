@@ -2,7 +2,6 @@
 
 - Source: opnai design editor, v35, canvas 390 px wide, pages of varying height.
 - Exported 2026-11-23 via the editor's "PNG zip" (2x, 780 px wide) and "Save file" (`design.opnai.json`, re-importable into the opnai editor).
-- The design is not in the connector's `list_my_designs` library; only the editor session held it (kept 7 days after last use).
 - Companion: `../ui-redesign.html` (earlier partial export), `../ui-redesign-plan.md` (implementation plan).
 
 | File | Page |

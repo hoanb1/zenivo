@@ -11,3 +11,7 @@ feeder.env
 
 # vendor camera SDKs fetched by scripts/install_camera_sdk.sh
 /vendor/
+
+# internal working notes (hosts, deploy steps, session state) stay out of this public repository
+docs/STATE.md
+docs/handoff/

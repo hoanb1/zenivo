@@ -37,7 +37,7 @@ Captured from the live station at <https://sky.hoan.uk> (Sony Starvis IMX335):
 - No telemetry, no call home, no auto-update, no remote control, no licence check.
 - No default password: the admin account is created on first start with a one-time setup code ([docs/SECURITY.md](docs/SECURITY.md)).
 - Guests can watch but not change anything, and see the station position rounded.
-- Community sharing, the public ADS-B fallback, contributing your receiver's aircraft to the Zenivo network, the Flightradar24 feed, the sync target and the remote plate solver are off until you switch them on.
+- Community sharing, the public ADS-B fallback, contributing your receiver's aircraft to the Zenivo network, the Flightradar24 feed and the sync target are off until you switch them on. The remote plate solver is **on by default**: when you run a plate solve and the local star match is not confident, a frame, the station coordinates and the time are sent to `https://virtuallab3d.com`. Set **Remote plate solver** to **Off (never upload)** to send nothing.
 - Every outbound connection, third-party browser load and stored file is listed with its source file in
   [docs/TRANSPARENCY.md](docs/TRANSPARENCY.md). A few public-data lookups (satellite orbits, weather balloons, airports) are on by default and listed there.
 

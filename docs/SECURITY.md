@@ -147,8 +147,10 @@ back after an update or a restart; run by hand it re-runs its own command line.
 Everything Zenivo connects to, every third-party file a visitor's browser loads (with SRI status), and what
 each one receives is listed in one place: [TRANSPARENCY.md](TRANSPARENCY.md#1-outbound-connections-made-by-the-server).
 In short: there is no telemetry, no update check, no remote configuration and no call home to the authors.
-Optional connections (sync target, remote plate solver, Flightradar24, community sharing, local ADS-B
-receiver, the public ADS-B fallback adsb.fi / adsb.lol) are off until you set them. Satellite orbit data, radiosonde data (the position sent is rounded to 0.5 degrees; switch
+Optional connections (sync target, Flightradar24, community sharing, local ADS-B
+receiver, the public ADS-B fallback adsb.fi / adsb.lol) are off until you set them. The remote plate solver is on
+by default (`https://virtuallab3d.com`) and is contacted only during a plate solve whose local match is not
+confident; **Off (never upload)** disables it. Satellite orbit data, radiosonde data (the position sent is rounded to 0.5 degrees; switch
 `radiosondes_enabled` turns it off) and airport data are fetched on demand, as that page explains.
 
 Two security points that belong here:

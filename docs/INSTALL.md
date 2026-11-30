@@ -19,7 +19,7 @@ Contents: [Requirements](#requirements) | [Install with install.sh](#install-wit
 | Packages | `python3-venv`, `python3-pip`, `git` or `rsync`, `ffmpeg` (timelapse), `curl` |
 | Pi CSI camera | `python3-picamera2` (apt) |
 | ZWO ASI camera | `./install.sh --camera-sdk zwo` (or `scripts/install_camera_sdk.sh zwo`) installs `zwoasi`, `libASICamera2.so` and the udev rules |
-| Network | Outbound HTTPS for satellite orbits (CelesTrak), weather balloons (SondeHub), airports and aircraft data, plus the optional sync target, remote plate solver, Flightradar24 and community sharing (all off by default). Every destination is listed in [TRANSPARENCY.md](TRANSPARENCY.md#1-outbound-connections-made-by-the-server) |
+| Network | Outbound HTTPS for satellite orbits (CelesTrak), weather balloons (SondeHub), airports and aircraft data. The remote plate solver is **on by default**: when you run a plate solve and the local star match is not confident, a frame, the station coordinates and the time are sent to `https://virtuallab3d.com`; to send nothing, set **Remote plate solver** to **Off (never upload)** in Settings > Station & Optics. The sync target, Flightradar24 and community sharing are optional and off by default. Every destination is listed in [TRANSPARENCY.md](TRANSPARENCY.md#1-outbound-connections-made-by-the-server) |
 
 ## Install with install.sh
 
@@ -65,6 +65,7 @@ Contents: [Requirements](#requirements) | [Install with install.sh](#install-wit
    | `--port N` | `8080` | Port of the web UI and API |
    | `--host ADDR` | `127.0.0.1` | Bind address of the installed service. Use `0.0.0.0` to open it on the LAN (plain HTTP sends the admin password unencrypted: prefer a TLS reverse proxy) |
    | `--camera NAME` | `auto` | `auto`, `rts5869`, `picamera`, `zwo`, `qhy`, `v4l2` or `simulator` |
+   | `--camera-sdk NAME` | none | `zwo`, `qhy` or `all`: also download that vendor SDK (into `vendor/lib`) and its udev rules; asks before using `sudo`, which only the udev rules need |
    | `--user NAME` | `$SUDO_USER`, else the current user | User that runs the service |
    | `--service-name NAME` | `zenivo` | systemd unit name |
    | `--no-systemd` | off | Only create the venv and install dependencies |
@@ -79,7 +80,7 @@ Contents: [Requirements](#requirements) | [Install with install.sh](#install-wit
    curl http://localhost:8080/api/version
    ```
 
-   Expected output: `{"product":"Zenivo","version":"<installed version>"}` (the version in `src/version.py`, currently `1.3.0b2`).
+   Expected output: `{"product":"Zenivo","version":"<installed version>"}` with the version from `src/version.py`.
 
 6. Set the admin password. Until you do, nobody can change settings. Read the one-time setup code on the
    station and enter it at `http://<host>:8080/login` together with a password of 10 characters or more:
@@ -109,7 +110,7 @@ python3 -m venv .venv                # or: python3 -m venv --system-site-package
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-`requirements.txt` lists every runtime dependency: numpy, Pillow, pillow-avif-plugin, sgp4, urllib3, cryptography, the web
+`requirements.txt` lists every runtime dependency: numpy, Pillow, pillow-avif-plugin, sgp4, urllib3, cryptography, packaging, the web
 framework (FastAPI, uvicorn, websockets), requests, httpx and OpenCV. Zenivo opens no GUI windows, so the headless OpenCV
 build is enough. Test tools (pytest) are in `requirements-dev.txt`.
 

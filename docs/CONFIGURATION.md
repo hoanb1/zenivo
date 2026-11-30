@@ -17,7 +17,7 @@ Run `python3 run_allsky.py --help` for the flags of the version you have install
 | `--host` | `127.0.0.1` | Network interface to bind (this machine only). Use `0.0.0.0` to open it on the LAN; behind a reverse proxy keep `127.0.0.1` |
 | `--port` | `8080` | TCP port of the web UI and API |
 | `--device` | auto-detected RTS5869, else `/dev/video0` | V4L2 camera device node |
-| `--camera` | `auto` (or `$ALLSKY_CAMERA`) | Camera backend (when left at `auto`, the camera chosen under Settings > Camera is used): `auto`, `rts5869`, `picamera`, `zwo`, `qhy`, `v4l2`, `simulator`. `auto` tries RTS5869, then a Pi CSI camera, then a USB/V4L2 webcam, then the simulator |
+| `--camera` | `auto` (or `$ALLSKY_CAMERA`) | Camera backend (when left at `auto`, the camera chosen under Settings > Camera is used): `auto`, `rts5869`, `picamera`, `zwo`, `qhy`, `v4l2`, `simulator`. `auto` tries RTS5869, then a Pi CSI camera, then the simulator; a USB/V4L2 webcam is used only when you choose `v4l2` |
 | `--camera-index` | `0` | Camera number for `--camera picamera` (libcamera) or `--camera zwo` / `qhy` (camera index) |
 | `--resolution` | camera default | Capture size `WIDTHxHEIGHT`. Defaults: IMX335 2592x1944, Pi camera full-FOV binned mode, webcam maximum |
 | `--simulator` | off | Force the simulated IMX335 controller (tests, CI, demos): always a night sky with stars at any clock time, auto exposure in night mode. Sets `ALLSKY_SIMULATOR=1` |
@@ -151,37 +151,39 @@ actions. Most changes take effect without a restart.
 
 ### Detection
 
-- **Event detection**: switches for meteors, aircraft, satellites, flashes/lightning and clouds
-  arriving or clearing. Events are saved under `data/uploads/allsky/events/<date>/`.
-- **Cloud Cover**: the sky region used for the analysis (left, top, right, bottom as percentages)
+- **Events**: switches for meteors, aircraft, satellites, flashes/lightning (all on by default) and clouds
+  arriving or clearing (off by default). Events are saved under `data/uploads/allsky/events/<date>/`.
+- **Cloud cover region**: the sky region used for the analysis (left, top, right, bottom as percentages)
   and a reset of the learned clear-sky reference. Reset it after re-aiming the camera.
 
 ### Station & Optics
 
-- **Station Coordinates**: latitude, longitude, elevation, name. The page can use the browser's
-  location or an IP lookup. Coordinates keep 5 decimals.
-- **Sensor & Lens, Lens & Optics**: sensor size, focal length, projection, optical centre, horizon
+- **Location**: station name, latitude, longitude, elevation. **Locate** uses the browser's
+  location or an IP lookup. Coordinates keep 5 decimals. The **Remote plate solver** list is here
+  too (on by default; **Off (never upload)** sends nothing).
+- **Sensor & lens, Lens & optics**: sensor size, focal length, projection, optical centre, horizon
   radius, distortion. Normally filled by a plate solve.
-- **Camera Mounting**: azimuth, altitude, zenith tilt and north angle. A manual edit takes effect
+- **Mounting**: azimuth, altitude, zenith tilt and north angle. A manual edit takes effect
   in all overlays immediately; run a star solve to refine it.
-- **Solver status**: start a plate solve (quick or deep) and see its result. Run it on a clear night.
+- **Plate solve**: **Capture & solve** starts a solve (switch **Deep solve** on to measure the lens
+  again); **Last solve** shows the result. Run it on a clear night.
 - **Focus**: the saved focus result and history.
 
 ### Sky Mask
 
-Press **Auto-detect** to propose the polygons from the current frame (best at night), then correct them by hand and **Apply**. Or draw the polygons that mark the visible sky and the obstructions (trees, buildings). The star
+Press **Auto** (auto-detect) to propose the polygons from the current frame (best at night), then correct them by hand and **Apply**. Or draw the polygons that mark the visible sky and the obstructions (trees, buildings). The star
 search and the cloud analysis stay inside the sky polygons. Polygons are stored as fractions of the
 displayed frame and turn with the image when you change the orientation.
 
 ### Admin
 
-- **Public location precision**: `0` (exact), `0.01` (about 1 km), `0.1` (about 10 km, default) or `1.0` (about 100 km).
+- **Public location**: `0` (exact), `0.01` (about 1 km), `0.1` (about 10 km, default) or `1.0` (about 100 km).
   Guests and the community card see the station location rounded to this grid; you see it exact. Stored as
   `public_precision_deg` in `data/community.json`.
 - **Relay previews** (Settings, Community): `relay_previews` in `data/community.json`, default on. The same file holds the other community settings (`enabled` off, `name`, `public_url`, `share_thumbnail` on, `share_preview` on, `allow_open` on, `seeds`) (turn it off under Settings, Community). While on, this station stores and serves
   large previews of stations without a public address (up to 100 stations / 25 MB, 24 h; see [COMMUNITY.md](COMMUNITY.md#preview-relays)).
-  A station without a public URL needs no setting: it sends its preview to relays automatically while "Share a preview image" and
-  "Let visitors enlarge the preview" are on.
+  A station without a public URL needs no setting: it sends its preview to relays automatically while **Preview image** and
+  **Enlarge preview** are on.
 - **Password**: change it (signs out other browsers) or sign out everywhere. Files: `data/admin.json`,
   `data/admin_sessions.json`, `data/admin_setup_code.txt` (first start only). See [SECURITY.md](SECURITY.md).
 

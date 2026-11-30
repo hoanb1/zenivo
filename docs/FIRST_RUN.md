@@ -50,20 +50,20 @@ Check: the Live page shows the picture within a few seconds.
 
 ## 4. Station position (Settings > Station & Optics)
 
-Open <https://sky.hoan.uk/settings#station> on the public demo, or `/settings#station` on your own station.
+Open `http://<host>:8080/settings#station` (or `/settings#station` at your own address), signed in as admin.
 
 1. **Station name**: free text, shown in the page header and, if you share, in the community list.
 2. **Latitude, Longitude, Elevation**: decimal degrees (north and east are positive) and metres above sea level. Use
    a map or phone app for the exact spot. **Locate via GPS / IP** fills them in, but without browser GPS your public
    IP address goes to a geolocation service, and an IP lookup is only accurate to the town. Prefer typing the values.
-3. Press **Save**.
+3. There is no Save button: each field is saved as soon as you leave it.
 
 Check: aircraft and satellites match what you see. A position that is a few kilometres off barely moves the
 stars but shifts aircraft by many degrees, so a wrong position shows up first as aircraft that do not line up.
 
 ## 5. Sensor and lens
 
-In the same card:
+In the **Sensor & lens** and **Lens & optics** cards:
 
 - **Sensor** and **Pixel size (µm)**: from the sensor data sheet (IMX335: 2.0 µm).
 - **Lens type**: fisheye (all-sky, round image) or rectilinear (a normal lens).
@@ -79,11 +79,17 @@ Coordinates here are in native sensor pixels. Mirror and flip are applied for yo
 
 - **North position angle (°)**, **Zenith tilt (°)**, **Azimuth offset (°)**: where the top of the picture points,
   and how far the camera is tilted off straight up. A manual edit takes effect in all overlays at once.
-- On the first **clear night**, press **Capture & Auto Plate-Solve** (quick first, deep if the quick one fails). The
-  solver identifies bright stars, then stores the pointing and refines the lens. **Solver status** shows the result.
+- On the first **clear night**, press **Capture & solve** in the **Plate solve** card. When the lens is already solved,
+  one frame is tried first; if that is not sure enough, the station captures a 90 s star-tracking series. Switch
+  **Deep solve** on first to measure the lens again as well (focal length, distortion, optical centre). A successful
+  solve stores the pointing (and the lens, when it measured it); **Last solve** shows the result.
+- **Remote plate solver** (in the **Location** card) is **on by default** (**Zenivo network**,
+  `https://virtuallab3d.com`). If the local star match is not confident, the solve sends a frame, the station
+  coordinates and the time to that server. To send nothing, choose **Off (never upload)** before you solve; a solve
+  the station cannot finish by itself then fails and changes nothing.
 - If the automatic solve is wrong, fix the pointing by hand in the fields above, or solve again on a clearer night.
 
-Check: on the Live page switch on **Stars**, **Labels** and **Grid**. The marks must sit on the real stars across the
+Check: on the Live page, under **Layers**, switch on **Stars**, **Names & constellations** and **Alt/Az grid**. The marks must sit on the real stars across the
 whole frame, also near the edge. If they are rotated or mirrored, fix **Orientation** in step 7 and solve again.
 
 ## 7. Orientation and image output (Settings > Image Output)
@@ -99,18 +105,20 @@ whole frame, also near the edge. If they are rotated or mirrored, fix **Orientat
 
 The mask tells the star search and the cloud analysis where the open sky is.
 
-1. Press **✨ Auto-detect** (best at night, with the camera focused). Zenivo proposes sky polygons (green) and
+1. Press **Auto** (auto-detect; best at night, with the camera focused). Zenivo proposes sky polygons (green) and
    obstructions inside them (red) from the current frame.
-2. Check the outline. Draw what is missing with **＋ Sky polygon** and **＋ Obstruction** (click points on the frame,
-   **↶ Undo point** removes the last one), or **🗑 Clear all** and start again.
-3. Press **✔ Apply mask**. Nothing is stored until then.
+2. Check the outline. Draw what is missing with **Sky** (sky polygon) and **Block** (obstruction) by clicking points
+   on the frame. The **Undo point** icon button removes the last point; **Clear all** starts again.
+3. Press **Apply**. Nothing is stored until then.
 
-## 9. Optional services (all off until you switch them on)
+## 9. Optional services and detection
+
+The ADS-B feeds and community sharing are off until you switch them on. Event detection is already on.
 
 - **ADS-B receiver** (Settings > Integrations): host and port of an SBS-1 feed (usually port 30003), or the public
   fallback. See [CONFIGURATION.md](CONFIGURATION.md#integrations).
-- **Detection** (Settings > Detection): which events to log (meteors, aircraft, satellites, flashes, clouds) and the
-  sky region the detectors look at.
+- **Detection** (Settings > Detection): which events to log and the sky region used for cloud analysis. Meteors,
+  aircraft, satellites and flashes are **on by default**; cloud events are off.
 - **Community** (Settings > Community): share a preview with other stations. Default off; choose the position
   precision under Admin first. See [COMMUNITY.md](COMMUNITY.md).
 - **Network access**: the installer listens on `127.0.0.1` only. Put a TLS reverse proxy in front before opening
@@ -130,8 +138,8 @@ curl http://localhost:8080/api/version
 ```
 
 - Live shows a sharp picture and the clocks are right.
-- Stars, labels and grid overlay the real stars; aircraft match what you see.
-- Settings > Station & Optics > **Solver status** reports a successful solve.
+- Star marks, names and grid lines overlay the real stars; aircraft match what you see.
+- Settings > Station & Optics > **Plate solve** shows a successful solve under **Last solve**.
 - Gallery fills with frames after a few minutes; **Activity Log** shows no repeated errors.
 
 Something wrong? Read [CONFIGURATION.md](CONFIGURATION.md) and [SECURITY.md](SECURITY.md), then open an issue with

@@ -5,7 +5,7 @@ laptop. After it you have a service that starts at boot and a web UI on a TCP po
 
 Contents: [Requirements](#requirements) | [Install with install.sh](#install-with-installsh) |
 [Install by hand](#install-by-hand) | [Camera access](#camera-access) | [systemd](#systemd-service) |
-[nginx](#nginx-reverse-proxy) | [ADS-B feeder](#adsb-feeder-service) | [Upgrading](#upgrading) |
+[nginx](#nginx-reverse-proxy) | [ADS-B feeder](#ads-b-feeder-service) | [Upgrading](#upgrading) |
 [Existing installs](#existing-installs) | [Uninstall](#uninstall)
 
 ## Requirements

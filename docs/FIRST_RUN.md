@@ -37,6 +37,9 @@ sudo timedatectl set-timezone Europe/Berlin    # example
 timedatectl                                    # check "Time zone", then restart Zenivo
 ```
 
+Instead of changing the machine, you can set **Timezone** in the **Sensor & lens** card of Settings > Station &
+Optics: **Server (operating system)** is the default, the others are **From station coordinates** and named zones.
+
 Check: the `Local` clock at the top of the page shows your local time.
 
 ## 3. Camera
@@ -63,15 +66,20 @@ stars but shifts aircraft by many degrees, so a wrong position shows up first as
 
 ## 5. Sensor and lens
 
-In the **Sensor & lens** and **Lens & optics** cards:
+The **Sensor & lens** card shows what the station knows about the camera. Apart from **Timezone** it is read-only:
 
-- **Sensor** and **Pixel size (µm)**: from the sensor data sheet (IMX335: 2.0 µm).
-- **Lens type**: fisheye (all-sky, round image) or rectilinear (a normal lens).
-- **Focal length (mm)**, **Diagonal / Horizontal / Vertical FOV (°)**: from the lens data sheet. Give the focal
-  length or the field of view, the others follow.
-- **Image circle (px)**, **Optical center X / Y (px)**, **Horizon radius R90 (px)**: for a fisheye, the size and
-  centre of the round image and the radius where the horizon (90° from the zenith) falls. Sensible defaults are
-  filled in; the plate solve in step 6 refines them.
+- **Sensor** and **Pixel size (µm)**: taken from the attached camera (the IMX335 values, 2.0 µm, for the RTS5869
+  board). A **Deep solve** reads them again.
+- **Lens type** and **Image circle (px)**: the stored lens model and the diameter of the round image.
+
+The **Lens & optics** card is editable:
+
+- **Focal length (mm)**, **Diagonal / Horizontal / Vertical FOV (°)**: from the lens data sheet. Check each field:
+  changing the focal length does not recalculate the fields of view.
+- **Optical center X / Y (px)**, **Horizon radius R90 (px)**: for a fisheye, the centre of the round image and the
+  radius where the horizon (90° from the zenith) falls.
+
+Sensible defaults are filled in; the plate solve in step 6 refines them.
 
 Coordinates here are in native sensor pixels. Mirror and flip are applied for you.
 
@@ -108,7 +116,7 @@ The mask tells the star search and the cloud analysis where the open sky is.
 1. Press **Auto** (auto-detect; best at night, with the camera focused). Zenivo proposes sky polygons (green) and
    obstructions inside them (red) from the current frame.
 2. Check the outline. Draw what is missing with **Sky** (sky polygon) and **Block** (obstruction) by clicking points
-   on the frame. The **Undo point** icon button removes the last point; **Clear all** starts again.
+   on the frame. The **Undo point** icon button removes the last point; the **Clear all** icon button starts again.
 3. Press **Apply**. Nothing is stored until then.
 
 ## 9. Optional services and detection

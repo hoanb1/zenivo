@@ -161,9 +161,11 @@ actions. Most changes take effect without a restart.
 - **Location**: station name, latitude, longitude, elevation. **Locate** uses the browser's
   location or an IP lookup. Coordinates keep 5 decimals. The **Remote plate solver** list is here
   too (on by default; **Off (never upload)** sends nothing).
-- **Sensor & lens, Lens & optics**: sensor size, focal length, projection, optical centre, horizon
-  radius, distortion. Normally filled by a plate solve.
-- **Mounting**: azimuth, altitude, zenith tilt and north angle. A manual edit takes effect
+- **Sensor & lens**: the **Timezone** setting, and read-only the sensor, pixel size, lens type and
+  image circle.
+- **Lens & optics**: focal length, diagonal, horizontal and vertical field of view, optical centre
+  and horizon radius. Normally filled by a plate solve.
+- **Mounting**: north position angle, zenith tilt and azimuth offset. A manual edit takes effect
   in all overlays immediately; run a star solve to refine it.
 - **Plate solve**: **Capture & solve** starts a solve (switch **Deep solve** on to measure the lens
   again); **Last solve** shows the result. Run it on a clear night.

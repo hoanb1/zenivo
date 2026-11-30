@@ -31,7 +31,7 @@ A card is one JSON object of at most 16 KB:
 
 Anyone who can reach a station that shares can read its card, and so can every station it exchanges cards with.
 The preview image of a station with a public URL is served at `/api/community/thumb.jpg` (320 px wide, JPEG,
-cached for a minute); switch "Share a preview image" off to stop serving it.
+cached for a minute); switch "Preview image" off to stop serving it.
 
 ## How gossip works
 
@@ -72,7 +72,7 @@ preview on stations that offer to store it. Store-and-forward, no new server:
   files older than 24 h and those whose card vanished or got a url. Turning the switch off deletes everything held.
   `GET /api/community/peers` adds a top-level `relayed` map (`{id: time}`) for the previews this station holds; it is
   outside the signed cards.
-- **Sender** (automatic): sharing on, "Share a preview image" and "Let visitors enlarge the preview" on, and no public URL.
+- **Sender** (automatic): sharing on, "Preview image" and "Enlarge preview" on, and no public URL.
   After announcing to a station that says `relay: true` it uploads the current preview (re-compressed to 200 KB at
   most) through the same SSRF guard (https, public addresses, pinned, no redirects): at most once per 30 minutes per
   target and to 3 targets per round, those that accepted before first. A relay is dropped after 3 failures in a
@@ -224,8 +224,8 @@ Three switches in Settings > Community decide what other people get from the com
 
 | Setting | On (default) | Off |
 |---|---|---|
-| Share a preview image | A small image (320 px, or at most 8 KB inside the card without a public URL) | No image at all |
-| Let visitors enlarge the preview | Clicking the image opens `/api/community/preview.jpg` (up to 1280 px, refreshed once a minute); needs a public URL | Only the small image, scaled up |
+| Preview image | A small image (320 px, or at most 8 KB inside the card without a public URL) | No image at all |
+| Enlarge preview | Clicking the image opens `/api/community/preview.jpg` (up to 1280 px, refreshed once a minute); needs a public URL | Only the small image, scaled up |
 | Let the map link to this station's page | An "Open station" link to the public URL | No link (card field `open: false`) |
 
 Turning the link off only removes it from the map: the public URL is still part of the card (other stations need it

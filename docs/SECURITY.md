@@ -134,11 +134,11 @@ HTTPS so the cookie is `Secure`. Keep passing the original `Host` header (the CS
 ## Software update
 
 A station checks the public GitHub releases list of the project once a day (switch in Settings > Admin; the
-request carries only `Zenivo/<version>`). It never installs anything by itself: **Update now** is an admin `POST`.
+request carries only `Zenivo/<version>`). It never installs anything by itself: **Update** (after a confirmation) is an admin `POST`.
 The release archive is downloaded over HTTPS from GitHub, refused if it is larger than 120 MB, contains links or
 paths outside its folder, or does not hold the announced version; the new `src/` must byte-compile before any file
 is replaced. The program files are backed up first (the last three backups are kept in `data/update_backup/`),
-`data/`, the virtual environment and `vendor/` are never touched, and **Go back to the previous version** restores
+`data/`, the virtual environment and `vendor/` are never touched, and **Previous** restores
 the backup. The same default-deny rule protects `POST /api/system/restart`. Run Zenivo under systemd so that it comes
 back after an update or a restart; run by hand it re-runs its own command line.
 
@@ -146,11 +146,16 @@ back after an update or a restart; run by hand it re-runs its own command line.
 
 Everything Zenivo connects to, every third-party file a visitor's browser loads (with SRI status), and what
 each one receives is listed in one place: [TRANSPARENCY.md](TRANSPARENCY.md#1-outbound-connections-made-by-the-server).
-In short: there is no telemetry, no update check, no remote configuration and no call home to the authors.
-Optional connections (sync target, Flightradar24, community sharing, local ADS-B
-receiver, the public ADS-B fallback adsb.fi / adsb.lol) are off until you set them. The remote plate solver is on
-by default (`https://virtuallab3d.com`) and is contacted only during a plate solve whose local match is not
-confident; **Off (never upload)** disables it. Satellite orbit data, radiosonde data (the position sent is rounded to 0.5 degrees; switch
+In short: there is no telemetry and no remote configuration. Among the connections that are **on by default**:
+
+- A release check asks `api.github.com` once a day. Switch off **Check daily** under Settings > Admin to stop the
+  daily check. New code is downloaded only when the admin presses **Update** there (see
+  [Software update](#software-update)).
+- The remote plate solver (`https://virtuallab3d.com`): a frame, the station coordinates and the time are sent to it
+  only during a plate solve whose local match is not confident. **Off (never upload)** disables it.
+
+The sync target, Flightradar24, community sharing, the local ADS-B receiver and the public ADS-B fallback (adsb.fi /
+adsb.lol and the Zenivo network server) are off until you set them. Satellite orbit data, radiosonde data (the position sent is rounded to 0.5 degrees; switch
 `radiosondes_enabled` turns it off) and airport data are fetched on demand, as that page explains.
 
 Two security points that belong here:
@@ -166,7 +171,8 @@ Two security points that belong here:
 Facts, checkable in the source (details and the search commands: [TRANSPARENCY.md](TRANSPARENCY.md#5-guest-and-admin)
 and [section 9](TRANSPARENCY.md#9-how-to-verify-these-claims-yourself)):
 
-- No remote configuration, no remote command channel and no auto-update. The service never downloads code.
+- No remote configuration, no remote command channel and no auto-update. The service downloads new code only when
+  the admin starts an update (see [Software update](#software-update)).
 - No default password. Until an admin password is set nothing can change settings; the setup code is a random
   value written to `data/admin_setup_code.txt` on the machine.
 - No bypass header or hidden route. Admin decisions come from one place, `src/auth/policy.py`.
@@ -175,7 +181,7 @@ and [section 9](TRANSPARENCY.md#9-how-to-verify-these-claims-yourself)):
 
 ## Location rounding limits
 
-The "public location precision" setting rounds the station's own coordinates for guests. It hides the address
+The **Public location** setting rounds the station's own coordinates for guests. It hides the address
 from casual viewers only. Aircraft, radiosonde and satellite rows carry their own position plus the azimuth,
 elevation and distance from the station, and the live image shows where they appear in the sky. Someone
 determined can combine several of these to place the station well inside the rounding grid. These fields are

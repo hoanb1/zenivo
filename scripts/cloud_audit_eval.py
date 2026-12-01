@@ -8,7 +8,6 @@ Night frames have no star solution here, so the star-clarity cue is not part of 
 """
 import csv
 import json
-import math
 import os
 import sys
 from datetime import datetime, timedelta, timezone

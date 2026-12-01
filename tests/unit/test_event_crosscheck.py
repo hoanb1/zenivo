@@ -63,7 +63,7 @@ def test_plane_fragments_of_one_flight_share_a_group():
 
 
 def test_confidence_and_labels(tmp_path):
-    import os, threading
+    import threading
     from unittest.mock import MagicMock
 
     class S(EventsMixin):

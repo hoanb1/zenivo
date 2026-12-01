@@ -60,7 +60,7 @@ class PlateSolveMixin:
     ) -> Dict[str, Any]:
         """
         Update station GPS coordinates and/or manual camera/lens/orientation settings on the Web UI
-        (manual_overrides may also carry `remote_solver_url`, the opt-in remote plate solver).
+        (manual_overrides may also carry `remote_solver_url`, the remote plate solver; empty = off).
         Does NOT automatically capture or plate-solve unless auto_plate_solve=True is explicitly requested.
         """
         if latitude_deg is not None:
@@ -678,7 +678,7 @@ class PlateSolveMixin:
             frame = cv2.cvtColor(frame, cv2.COLOR_GRAY2BGR)
 
         # 2. Optional blind solve on an operator-configured remote solver (needs many stars, takes minutes).
-        # Opt-in: without `remote_solver_url` nothing leaves this host.
+        # On by default (`remote_solver_url`); when it is empty ("Off") nothing is uploaded.
         remote_url = str(self.station_config.get("remote_solver_url") or "").strip()
         if remote_url:
             self._ps_progress("online", "Bright-star match not sure enough: full blind solve on the configured remote solver (up to 3 min)",

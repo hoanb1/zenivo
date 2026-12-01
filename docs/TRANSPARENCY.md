@@ -7,7 +7,7 @@ If code and this page ever disagree, the code is right and the page is a bug: pl
 Short answers:
 
 - **No telemetry.** No usage statistics, no crash reports.
-- **No auto-update.** The station checks GitHub for new releases once a day (row 13, can be switched off) and
+- **No auto-update.** The station checks GitHub for new releases once a day (row 16, can be switched off) and
   downloads new code only when the admin presses **Update**.
 - **No remote configuration, no remote command channel, no licence check.**
 - **No default password, no second account, no bypass header.** See [section 5](#5-guest-and-admin).
@@ -46,18 +46,18 @@ Flightradar24 (see its row), adsb.fi and adsb.lol (`zenivo-allsky`) and the sync
 | 10 | Community: the seed list and a few known stations (`<origin>/api/community/peers`, `<origin>/api/community/announce`) | Your signed station card. See [section 4](#4-what-is-shared-when-community-sharing-is-on) | Every 15 minutes, up to 5 stations per round | **Off**. No key is created and no thread runs while off | Settings, Community, off | `src/community/gossip.py`, `src/community/netguard.py`, `src/community/manager.py` |
 | 11 | Local ADS-B receiver (SBS-1, TCP, default port 30003) at the host you enter | Nothing (the service only reads the feed) | Continuously, reconnecting every 20 s | **Off** until you enter a host | Clear the host in Settings, Integrations | `src/analytics/adsb.py`, `src/api/traffic_mixin.py` |
 | 12 | `opendata.adsb.fi` (`/api/v3/lat/<lat>/lon/<lon>/dist/150`), public ADS-B network, fallback source | The station position **rounded to a 0.5 degree grid** (about 55 km) and a 150 NM radius; User-Agent `zenivo-allsky`. Your IP address | Every 10 s, only while the fallback switch is on **and** your receiver is missing, not connected or silent for more than 90 s, and a page or recording needs aircraft. Stops within one cycle when the receiver delivers again. Slows down on errors and honours `Retry-After` (at most 5 min between retries, longer only if the server asks) | **Off** (`adsb.public_fallback` defaults to 0) | Settings, Integrations, "2. Public network (fallback)" switch off | `src/analytics/adsb_public.py`, `src/api/traffic_mixin.py` |
-| 13 | `api.github.com` (`/repos/hoanb1/zenivo/releases`; the release archive `/repos/hoanb1/zenivo/tarball/<tag>` only when the admin presses **Update**) | Nothing but the request itself (`Zenivo/<version>`). Your IP address, as with any request | The release list once a day, 3 minutes after start, and when the admin presses **Check** | **On** | Settings > Admin > Software update, "Check for updates automatically" (`update.auto_check` in `station_config.json`), or block `api.github.com` | `src/updater.py` |
-| 15 | `api.open-meteo.com` (`/v1/forecast`), then `api.met.no` (`/weatherapi/locationforecast/2.0/compact`) only when Open-Meteo refuses (its free tier is limited per IP address and a shared address can hit it) | The station position rounded to 0.1° (about 11 km). No name, address or picture | Every 15 / 30 / 60 / 180 min (default 30), and when the admin presses **Update** | **Off** | Settings > Integrations > Weather and forecast (`weather.enabled` in `station_config.json`) | `src/weather.py` |
 | 13 | `api.adsb.lol` (`/v2/point/<lat>/<lon>/150`), failover for rows 12 and 14 | Same as row 12 | Only after 3 failures in a row of the provider before it (or 2 minutes without aircraft), one request per 180 s (under adsb.lol's 500 requests a day per IP); adsb.fi is tried again after 10 minutes | **Off**, same switch as row 12 | Same as row 12 | `src/analytics/adsb_public.py` |
 | 14 | Zenivo network server, the origin (`scheme://host[:port]`) of your `remote_solver_url` (`GET /api/v1/adsb/point/<lat>/<lon>/150`), first public fallback provider | The station position **rounded to a 0.5 degree grid** and a 150 NM radius; User-Agent `zenivo-allsky`. Your IP address | Every 10 s, under the same conditions as row 12. After 3 failures in a row, or 2 minutes without aircraft, the next provider (row 12) is used; the network is tried again after 10 minutes. Honours `Retry-After` | **Off** (same switch as row 12); never used while `remote_solver_url` is empty (its default is now `https://virtuallab3d.com`) | Settings, Integrations, "2. Public network (fallback)" switch off, or set the remote plate solver to Off | `src/analytics/adsb_public.py` |
 | 15 | Zenivo network server, same origin as row 14 (`POST /api/v1/adsb/ingest`), contribution | The aircraft **your own receiver** decoded in the last 30 s (at most 300; hex, callsign, position, altitude, speed, track, vertical rate, age of the fix), the station id and public key, and a signature made with this station's key (the community key, created if absent; contributing does not announce the station and works with community sharing off). Your IP address. Never data from adsb.fi, adsb.lol or Flightradar24 | One request per 5 s while the switch is on, the receiver delivers (a message in the last 90 s) and a fix is fresh. Backs off to 5 min on errors, honours `Retry-After` | **Off** (`adsb.contribute` defaults to 0); never while `remote_solver_url` is empty (its default is now `https://virtuallab3d.com`) | Settings, Integrations, "1. Your receiver", "Share what my receiver hears" switch off | `src/analytics/adsb_contribute.py`, `src/api/traffic_mixin.py` |
+| 16 | `api.github.com` (`/repos/hoanb1/zenivo/releases`; the release archive `/repos/hoanb1/zenivo/tarball/<tag>` only when the admin presses **Update**) | Nothing but the request itself (`Zenivo/<version>`). Your IP address, as with any request | The release list once a day, 3 minutes after start, and when the admin presses **Check** | **On** | Settings > Admin > Software update, "Check for updates automatically" (`update.auto_check` in `station_config.json`), or block `api.github.com` | `src/updater.py` |
+| 17 | `api.open-meteo.com` (`/v1/forecast`), then `api.met.no` (`/weatherapi/locationforecast/2.0/compact`) only when Open-Meteo refuses (its free tier is limited per IP address and a shared address can hit it) | The station position rounded to 0.1° (about 11 km). No name, address or picture | Every 15 / 30 / 60 / 180 min (default 30), and when the admin presses **Update** | **Off** | Settings > Integrations > Weather and forecast (`weather.enabled` in `station_config.json`) | `src/weather.py` |
 
 Flightradar24 settings (Settings, Integrations, "Flightradar24" block, admin only): a switch, an optional account
 e-mail and password, and an optional subscription token. The token and the password are **write-only**:
 `GET /api/adsb` reports only `fr24_has_token` (never the token or the password), `GET /api/station/config` removes
 `fr24_token` and `fr24_password` for everybody including the admin (`src/api/plate_solve_mixin.py`
 `get_station_config`), and the e-mail is shown to the admin only (guests get it blank, also inside the nested
-`fr24` object of `GET /api/adsb`; `src/api/routes.py`, `src/api/guest_view.py`). The password is kept in memory only
+`fr24` object of `GET /api/adsb`; `src/api/routes/flights.py`, `src/auth/rounding.py`). The password is kept in memory only
 and forgotten on restart or when the token is cleared; the token and e-mail are saved in `station_config.json`.
 
 ### Aircraft sources: order of use
@@ -83,8 +83,9 @@ and forgotten on restart or when the token is cleared; the token and e-mail are 
 
 Notes on the table:
 
-- Rows 1, 2 and 3 are the only ones that are on in a fresh install. Row 2 sends only the position rounded to
-  0.5 degrees; if that still matters to you, switch it off in Settings, Integrations (`radiosondes_enabled`).
+- In a fresh install rows 1, 2, 3, 8 and 16 are on (rows 4 and 5 follow once an aircraft source delivers). Row 2
+  sends the position rounded to 0.5 degrees; if that still matters to you, switch it off in Settings, Integrations
+  (`radiosondes_enabled`). Row 8 sends the exact position with a frame when the local match is not confident.
 - Row 6 uses the public web endpoints of Flightradar24, not an official API, and sends a browser-like
   `User-Agent`, `Origin` and `Referer` (`FR24_HEADERS` in `src/analytics/fr24.py`). These endpoints are not an official public API of
   Flightradar24. The feed is off by default; enabling it is the station owner's responsibility under Flightradar24's
@@ -100,8 +101,9 @@ Notes on the table:
 - `src/sync/daemon.py` and `src/sync/queue.py` (an offline queue) are not used by `run_allsky.py`.
 
 What is **not** there (checked by searching `src/` and `run_allsky.py` for every network primitive, see
-[section 9](#9-how-to-verify-these-claims-yourself)): no telemetry or analytics client, no update or version
-check, no download of code or configuration, no licence or activation check, no DNS-based or hidden endpoint.
+[section 9](#9-how-to-verify-these-claims-yourself)): no telemetry or analytics client, no automatic update (the
+daily release check is row 16; new code is downloaded only when the admin presses **Update**), no download of
+configuration, no licence or activation check, no DNS-based or hidden endpoint.
 The installer (`install.sh`) downloads Python packages from PyPI with `pip` (and may use `apt` if you do);
 that happens once, on request, and is not part of the running service.
 

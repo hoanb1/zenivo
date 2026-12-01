@@ -7,6 +7,8 @@ All notable changes to Zenivo are recorded here. The format follows
 ## [Unreleased]
 
 ### Fixed
+- Test data and one evaluation script no longer carry real station positions; two design screenshots that showed positions are removed. Older commits and tags still contain them.
+- Transparency page: the list of connections that are on by default now includes the remote plate solver and the daily release check, and no longer says there is no update check.
 - Guests no longer see the ADS-B receiver address or feed error texts in the status blocks of `GET /api/adsb`.
 - Guests no longer receive the Flightradar24 account e-mail or error texts from `/api/adsb/aircraft` and
   `/api/adsb/flight/{id}`.

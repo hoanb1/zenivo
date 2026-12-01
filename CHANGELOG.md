@@ -6,6 +6,10 @@ All notable changes to Zenivo are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Guests no longer see the ADS-B receiver address or feed error texts in the status blocks of `GET /api/adsb`.
+- Documentation: the update check, the remote solver default, relayed community previews and the **Update** button name now match the code.
+
 ## [1.3.0-beta.6] - 2026-11-24
 
 ### Added

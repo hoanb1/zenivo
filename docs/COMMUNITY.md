@@ -225,9 +225,10 @@ Three switches in Settings > Community decide what other people get from the com
 | Setting | On (default) | Off |
 |---|---|---|
 | Preview image | A small image (320 px, or at most 8 KB inside the card without a public URL) | No image at all |
-| Enlarge preview | Clicking the image opens `/api/community/preview.jpg` (up to 1280 px, refreshed once a minute); needs a public URL | Only the small image, scaled up |
+| Enlarge preview | Clicking the image opens a large preview (up to 1280 px): `/api/community/preview.jpg` for a station with a public URL, otherwise a copy held by a [relay station](#preview-relays) if one accepted it | Only the small image, scaled up |
 | Let the map link to this station's page | An "Open station" link to the public URL | No link (card field `open: false`) |
 
 Turning the link off only removes it from the map: the public URL is still part of the card (other stations need it
 to gossip), and whoever knows the address can open the station like any visitor. A station without a public URL can
-never be opened or enlarged from outside; it only shows its small embedded image.
+never be opened from outside; the map shows its small embedded image and, when a relay holds one, the relayed
+large preview.

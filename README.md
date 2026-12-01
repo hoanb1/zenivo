@@ -12,7 +12,7 @@ estimates cloud cover, detects sky events, assists focusing and plate-solves the
 It runs on a Raspberry Pi 4 (1.8 GB RAM) as well as on a laptop or mini-PC. Low CPU and memory use
 is the main design constraint: heavy analysis is sampled, never done per frame.
 
-> **Beta software, use at your own risk.** This is a public beta (1.3.0-beta.2). Not every feature has been tested, and some
+> **Beta software, use at your own risk.** This is a public beta (1.3.0-beta.6). Not every feature has been tested, and some
 > paths (colour ZWO/QHY sensors, QHY cooling, touch gestures on real phones, long unattended runs) have never run on real hardware. It is provided
 > as is, without warranty (see [LICENSE](LICENSE)); whoever installs it accepts all the risks. Live demo: <https://sky.hoan.uk>.
 
@@ -34,7 +34,7 @@ Captured from the live station at <https://sky.hoan.uk> (Sony Starvis IMX335):
 
 ## Privacy in short
 
-- No telemetry, no call home, no auto-update, no remote control, no licence check.
+- No telemetry, no remote control, no licence check, no auto-update: the station checks GitHub for new releases once a day (you can switch that off) and installs one only when the admin presses **Update**.
 - No default password: the admin account is created on first start with a one-time setup code ([docs/SECURITY.md](docs/SECURITY.md)).
 - Guests can watch but not change anything, and see the station position rounded.
 - Community sharing, the public ADS-B fallback, contributing your receiver's aircraft to the Zenivo network, the Flightradar24 feed and the sync target are off until you switch them on. The remote plate solver is **on by default**: when you run a plate solve and the local star match is not confident, a frame, the station coordinates and the time are sent to `https://virtuallab3d.com`. Set **Remote plate solver** to **Off (never upload)** to send nothing.

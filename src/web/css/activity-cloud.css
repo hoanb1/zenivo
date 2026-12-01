@@ -71,8 +71,6 @@
 }
 .cloud-tooltip strong { color: var(--text-primary); font-size: 0.95rem; }
 .cloud-empty {
-    position: absolute;
-    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;

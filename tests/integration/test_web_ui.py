@@ -10,6 +10,7 @@ Verifies:
 """
 
 import os
+import re
 import pytest
 from fastapi.testclient import TestClient
 
@@ -75,6 +76,13 @@ class TestWebUIStaticAssets:
         (tmp_path / "style.css").write_text("a{color:red}")
         assert stamp(html) != out  # a changed file changes the stamp
 
+    def test_cloud_empty_state_stays_in_its_card(self):
+        # "No samples" is a plain block of the cloud card. Positioned absolutely it has no positioned parent there and
+        # covers the whole page, live image included, until the first cloud sample arrives.
+        with open(os.path.join(WEB_DIR, "css", "activity-cloud.css"), encoding="utf-8") as f:
+            rule = re.search(r"^\.cloud-empty\s*\{([^}]*)\}", f.read(), re.M).group(1)
+        assert "position" not in rule and "inset" not in rule
+
     def test_community_page_has_nav(self, web_client):
         res = web_client.get("/community")
         assert res.status_code == 200
@@ -98,7 +106,6 @@ class TestWebUIStaticAssets:
         assert "text/css" in res.headers["content-type"]
         css = res.text
         # style.css is a list of @imports of css/*.css parts: follow them
-        import re
         for part in re.findall(r'@import url\("(/static/css/[^"?]+)', css):
             sub = web_client.get(part)
             assert sub.status_code == 200 and "text/css" in sub.headers["content-type"]

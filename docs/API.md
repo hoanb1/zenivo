@@ -39,7 +39,8 @@ Admin-only reads: `/api/logs`, `/api/logs/download`, `/api/community/settings`, 
 
 Guests get the station location rounded to `public_precision_deg` (`"location_rounded": true`) in
 `/api/station/config`, `/api/status`, `/api/telemetry`, SSE/WebSocket telemetry, the plate-solve status and the `station`
-object of `/api/adsb/aircraft` and `/api/satellites`; the ADS-B receiver address and Flightradar24 e-mail are blank.
+object of `/api/adsb/aircraft` and `/api/satellites`; the ADS-B receiver address, the Flightradar24 e-mail and the
+receiver and Flightradar24 error texts are blank.
 
 ## Pages and static files
 

@@ -8,6 +8,11 @@ All notable changes to Zenivo are recorded here. The format follows
 
 ### Fixed
 - Guests no longer see the ADS-B receiver address or feed error texts in the status blocks of `GET /api/adsb`.
+- Guests no longer receive the Flightradar24 account e-mail or error texts from `/api/adsb/aircraft` and
+  `/api/adsb/flight/{id}`.
+- Security: a failed outbound request no longer repeats its query string in the error message, which could carry the
+  Flightradar24 access token into logs and API answers. If you have a Flightradar24 account or token configured,
+  consider changing its password or renewing the token.
 - Documentation: the update check, the remote solver default, relayed community previews and the **Update** button name now match the code.
 
 ## [1.3.0-beta.6] - 2026-11-24

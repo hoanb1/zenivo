@@ -206,6 +206,25 @@ class TestDayObjectsConfig:
         c.post("/api/auth/login", json={"password": PW})
         c.post("/api/adsb", json={"host": ""})
 
+    def test_fr24_account_and_errors_are_hidden_from_guests(self, guest_client, fresh_auth, monkeypatch):
+        c = guest_client
+        fr = c.service._fr24()
+        monkeypatch.setattr(fr, "email", "me@example.org")
+        monkeypatch.setattr(fr, "last_error", "HTTP Error 403 for https://example.org/?enc=SECRET-TOKEN")
+        monkeypatch.setattr(c.service, "get_aircraft_now", lambda **kw: {"aircraft": [], "fr24": fr.status()})
+
+        def refused(fr24_id):
+            raise ValueError(f"Flightradar24 detail lookup failed: {fr.last_error}")
+        monkeypatch.setattr(c.service, "get_fr24_flight_detail", refused)
+
+        setup_admin(c, fresh_auth)
+        assert c.get("/api/adsb/aircraft").json()["fr24"]["email"] == "me@example.org"
+        assert "SECRET-TOKEN" in c.get("/api/adsb/flight/abc123").json()["detail"]
+        c.post("/api/auth/logout")
+        for path in ("/api/adsb/aircraft", "/api/adsb/flight/abc123"):
+            body = c.get(path).text
+            assert "me@example.org" not in body and "SECRET-TOKEN" not in body, path
+
     def test_fr24_secrets_are_never_returned(self, guest_client, fresh_auth):
         c = guest_client
         setup_admin(c, fresh_auth)

@@ -130,12 +130,15 @@ def get_adsb_aircraft_info(icao: str = Path(pattern=r"^[0-9A-Fa-f]{6}$"),
 
 
 @router.get("/api/adsb/flight/{fr24_id}")
-def get_adsb_flight_detail(fr24_id: str, service: AllSkyService = Depends(get_service)):
-    """Full Flightradar24 flight detail and complete historical trail from departure airport."""
+def get_adsb_flight_detail(fr24_id: str, request: Request, service: AllSkyService = Depends(get_service)):
+    """Full Flightradar24 flight detail and complete historical trail from departure airport (the reason of a failed
+    lookup: admin only)."""
     try:
         return service.get_fr24_flight_detail(fr24_id)
     except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+        from src.auth.middleware import is_admin
+        detail = str(exc) if is_admin(request) else "Flightradar24 detail lookup failed"
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=detail)
 
 
 @router.get("/api/satellites")

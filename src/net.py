@@ -60,5 +60,6 @@ def pooled_get(url: str, headers: Dict[str, str], timeout: float) -> Tuple[int, 
     resp = pool.request("GET", url, headers=headers, timeout=urllib3.Timeout(total=timeout),
                         retries=False, preload_content=True, decode_content=True)
     if resp.status >= 400:
-        raise OSError(f"HTTP Error {resp.status} for {url}")
+        # No query string: it can carry an account key, and the message ends up in logs and status fields.
+        raise OSError(f"HTTP Error {resp.status} for {url.split('?', 1)[0]}")
     return resp.status, resp.data, {k.lower(): v for k, v in resp.headers.items()}

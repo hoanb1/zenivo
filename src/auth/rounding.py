@@ -7,6 +7,7 @@ from typing import Any, Callable
 PRECISIONS = (0.0, 0.01, 0.1, 1.0)  # 0 = exact
 DEFAULT_PRECISION = 0.1
 _ADSB_PRIVATE = ("host", "fr24_email", "fr24_password", "fr24_token")
+_FR24_PRIVATE = (("email", ""), ("last_error", None))
 
 
 def snap(value: float, precision_deg: float) -> float:
@@ -29,7 +30,8 @@ def _pair(d: dict, lat_key: str, lon_key: str, precision: float) -> None:
 
 def guest_view(obj: Any, precision: float) -> Any:
     """Deep copy of a JSON-like payload for non-admins. Rounds {latitude_deg, longitude_deg} pairs (the station) and the
-    {lat, lon} pair of a `station` object; strips private ADS-B receiver/account fields from `adsb` objects."""
+    {lat, lon} pair of a `station` object; strips private ADS-B receiver/account fields from `adsb` objects and blanks
+    the account e-mail and error text of an `fr24` status object."""
     if isinstance(obj, list):
         return [guest_view(v, precision) for v in obj]
     if not isinstance(obj, dict):
@@ -38,6 +40,8 @@ def guest_view(obj: Any, precision: float) -> Any:
     for k, v in obj.items():
         if k == "adsb" and isinstance(v, dict):
             v = {ak: av for ak, av in v.items() if ak not in _ADSB_PRIVATE}
+        elif k == "fr24" and isinstance(v, dict):
+            v = dict(v, **{fk: blank for fk, blank in _FR24_PRIVATE if fk in v})
         out[k] = guest_view(v, precision)
     _pair(out, "latitude_deg", "longitude_deg", precision)
     st = out.get("station")

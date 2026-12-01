@@ -17,11 +17,18 @@ from src.api.routes.common import (router, get_service, public_view, _check_rang
 
 @router.get("/api/adsb")
 def get_adsb_config(request: Request, service: AllSkyService = Depends(get_service)):
-    """ADS-B flight matching: receiver address and live feed status (receiver address and FR24 account e-mail: admin only)."""
+    """ADS-B flight matching: receiver address and live feed status (receiver address, error texts and FR24 account
+    e-mail: admin only)."""
     from src.auth.middleware import is_admin
     cfg = service.get_adsb_config()
     if not is_admin(request):
-        cfg = dict(cfg, host="", network_host="", fr24_email="", fr24=dict(cfg.get("fr24") or {}, email=""))
+        cfg = dict(cfg, host="", network_host="", fr24_email="",
+                   fr24=dict(cfg.get("fr24") or {}, email="", last_error=None))
+        # The feed status blocks repeat the address, and their error texts may quote one.
+        if cfg.get("status"):
+            cfg["status"] = dict(cfg["status"], host="", last_error=None)
+        for key in ("public_status", "contribute_status"):
+            cfg[key] = dict(cfg.get(key) or {}, last_error=None)
     return cfg
 
 

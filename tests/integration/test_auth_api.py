@@ -195,6 +195,17 @@ class TestDayObjectsConfig:
         assert c.post("/api/adsb", json={"contribute": True}).json()["contribute"] == 1
         assert c.post("/api/adsb", json={"contribute": False}).json()["contribute"] == 0
 
+    def test_receiver_address_is_hidden_from_guests(self, guest_client, fresh_auth):
+        c = guest_client
+        setup_admin(c, fresh_auth)
+        assert c.post("/api/adsb", json={"host": "192.0.2.10"}).status_code == 200
+        assert c.get("/api/adsb").json()["status"]["host"] == "192.0.2.10"
+        c.service.adsb.last_error = "cannot reach 192.0.2.10"
+        c.post("/api/auth/logout")
+        assert "192.0.2.10" not in c.get("/api/adsb").text
+        c.post("/api/auth/login", json={"password": PW})
+        c.post("/api/adsb", json={"host": ""})
+
     def test_fr24_secrets_are_never_returned(self, guest_client, fresh_auth):
         c = guest_client
         setup_admin(c, fresh_auth)

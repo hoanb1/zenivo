@@ -18,19 +18,21 @@ is the main design constraint: heavy analysis is sampled, never done per frame.
 
 ## Screenshots
 
-Captured from the live station at <https://sky.hoan.uk> (Sony Starvis IMX335):
+Guest view of a temporary demo instance, not a real station: the station is fictional, the camera frame is simulated
+(catalogue star positions), the `DEMO` aircraft are made up, satellite orbits are public data, and the coordinate
+readouts were removed from the two 3D views.
 
 | Live view & overlays | WebGL observer sky view |
 | :---: | :---: |
-| ![Zenivo live view with constellation overlays, exposure controls and recent meteor event](docs/screenshots/live.webp) | ![Zenivo WebGL observer sky view with constellations, satellites and aircraft](docs/screenshots/sky.webp) |
+| ![Zenivo live view with constellation overlays, aircraft markers and the Overhead now panel, demo data](docs/screenshots/live.webp) | ![Zenivo WebGL observer sky view with constellations and aircraft, demo data](docs/screenshots/sky.webp) |
 
 | Satellites 3D | Flights 3D |
 | :---: | :---: |
-| ![Zenivo Satellites 3D showing orbital tracks and naked-eye visible passes](docs/screenshots/satellites3d.webp) | ![Zenivo Flights 3D showing terrain, camera FOV dome and nearby aircraft](docs/screenshots/flights3d.webp) |
+| ![Zenivo Satellites 3D showing satellite tracks around the Earth and a list of satellites above the station, demo data](docs/screenshots/satellites3d.webp) | ![Zenivo Flights 3D showing terrain, camera field of view dome and nearby aircraft, demo data](docs/screenshots/flights3d.webp) |
 
-| Daily gallery (timelapse, keogram, startrails) | Opt-in community map |
+| Archive (timelapse, keogram, startrails) | Overhead (aircraft, satellites, weather balloons) |
 | :---: | :---: |
-| ![Zenivo Gallery & Events with daily timelapse, keogram and startrails](docs/screenshots/gallery.webp) | ![Zenivo decentralized community map with stations in Vietnam and the USA](docs/screenshots/community.webp) |
+| ![Zenivo Archive with one night's timelapse, keogram and startrails, demo data](docs/screenshots/gallery.webp) | ![Zenivo Overhead page with a sky plot and a list of aircraft in view, demo data](docs/screenshots/overhead.webp) |
 
 ## Privacy in short
 

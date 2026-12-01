@@ -130,7 +130,8 @@ def test_recorded_pass_matches_only_from_the_true_station_location():
     fitted = {"latitude_deg": 10.0, "longitude_deg": 0.0, "elevation_m": 20.0}
     m = match_flight(PASS_EVENT, tracks, fitted, SOLUTION, lag_s=0.5)
     assert m is not None and m["callsign"] == "TEST101" and m["match_px"] < 25 and m["match_angle_deg"] < 5
-    assert match_flight(PASS_EVENT, tracks, STATION, SOLUTION, lag_s=0.5) is None
+    wrong = {"latitude_deg": 9.9747, "longitude_deg": -0.0524, "elevation_m": 20.0}  # about 6 km off
+    assert match_flight(PASS_EVENT, tracks, wrong, SOLUTION, lag_s=0.5) is None
 
 
 def test_trails_survive_a_restart(tmp_path):

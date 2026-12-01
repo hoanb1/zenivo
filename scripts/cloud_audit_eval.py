@@ -21,7 +21,7 @@ from src.analytics.riseset import _altaz, moon_phase, moon_radec  # noqa: E402
 from src.calibration.auto_exposure import calculate_solar_elevation  # noqa: E402
 
 DIR = os.path.join(ROOT, "tests", "fixtures", "cloud_audit")
-LAT, LON = 21.0, 105.0
+LAT, LON = 21.0, 105.0  # rounded on purpose: no real station position in the repository
 TZ = timezone(timedelta(hours=7))
 
 

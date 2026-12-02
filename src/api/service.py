@@ -227,6 +227,7 @@ class AllSkyService(CalibrationMixin, ProductsMixin, EventsMixin, TrafficMixin, 
         self.last_metadata: Dict[str, Any] = {}
         self.last_telemetry: Optional[Dict[str, Any]] = None
         self.last_telemetry_frame_ts: float = -1.0
+        self._sky_stats_lock = threading.Lock()
         self.last_jpeg: Optional[bytes] = None
         self.last_webp: Optional[bytes] = None
         # Viewer copy of last_frame (star boost applied at night); analysis always reads last_frame
@@ -478,7 +479,14 @@ class AllSkyService(CalibrationMixin, ProductsMixin, EventsMixin, TrafficMixin, 
         return out
 
     def _sky_stats(self, frame: np.ndarray, is_pytest: bool, meta: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        """Star count / cloud cover, at most once per analysis_interval_s; each sample goes to the cloud history."""
+        """Star count / cloud cover, at most once per analysis_interval_s; each sample goes to the cloud history.
+
+        Called by the telemetry readers and by the background capture thread; the lock keeps the two from taking the
+        same sample twice (the second caller finds the fresh cache)."""
+        with self._sky_stats_lock:
+            return self._sky_stats_locked(frame, is_pytest, meta)
+
+    def _sky_stats_locked(self, frame: np.ndarray, is_pytest: bool, meta: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         now = time.time()
         cached = getattr(self, "_sky_stats_cache", None)
         last_cc = float((cached or {}).get("cloud_cover_pct", 0.0))

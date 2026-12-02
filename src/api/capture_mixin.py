@@ -330,6 +330,16 @@ class CaptureMixin:
     # ------------------------------------------------------------------
     # Disk retention
     # ------------------------------------------------------------------
+    def _background_sky_sample(self, frame: np.ndarray, meta: Dict[str, Any]) -> None:
+        """Cloud cover / star count sample with nobody watching.
+
+        `_sky_stats` used to run only inside `get_telemetry`, i.e. when a viewer polled it: a station nobody had open
+        recorded a handful of cloud samples a day (8 in 24 h on the mini-PC, none between 06:33 and 19:20), the history
+        chart showed "No samples" and the 5-sample median / hysteresis spanned hours. `_sky_stats` throttles itself to
+        `analysis_interval_s`, so calling it on every background frame costs one cheap cache check."""
+        if frame is not None:
+            self._sky_stats(frame, False, meta)
+
     def _background_capture_worker(self) -> None:
         """Keep capturing with no viewer connected, so auto exposure, archiving and meteor/aircraft
         detection never stop. Viewers share the same cached frames, so this adds no extra exposures."""
@@ -338,7 +348,8 @@ class CaptureMixin:
             started = time.time()
             if not self.focus.active and self.calibration_status.get("state") != "running":
                 try:
-                    self.capture_frame()
+                    frame, meta = self.capture_frame()
+                    self._background_sky_sample(frame, meta)
                 except Exception:
                     pass
             if interval > 0:

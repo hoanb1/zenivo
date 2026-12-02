@@ -6,6 +6,9 @@ All notable changes to Zenivo are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Cloud cover is now sampled by the background capture thread every analysis interval, not only while someone has the page open. Before, a station with no viewer (the mini-PC: 8 samples in 24 h, none from 06:33 to 19:20) had holes in the cloud history ("No samples"), and the cloud state and its 5-sample median stayed frozen or stale until the next viewer arrived.
+
 ## [1.3.0-beta.7] - 2026-12-02
 
 ### Fixed

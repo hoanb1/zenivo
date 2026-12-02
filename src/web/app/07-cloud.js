@@ -553,7 +553,8 @@ if (cloudChart && currentPage === "tab-live") {
         fvPlay.classList.add("active");
         let busy = false;
         fvTimer = setInterval(async () => {
-            if (busy) return;
+            // Slow link: hold on this frame until its image has arrived, so the timeline never runs ahead of the picture
+            if (busy || !fvImg.complete) return;
             busy = true;
             if (!(await stepFrame(1))) stopPlay();   // reached the newest frame
             busy = false;

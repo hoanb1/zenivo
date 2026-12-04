@@ -61,6 +61,7 @@ DAY_SUN_DILATE = 9                # work pixels: extra margin around the saturat
 # exposure or sensor gain; the white-balance dependent numbers are B/R levels of a clear blue sky vs a grey one.
 BLUE_DAY_RATIO, BLUE_DAY_FULL = 1.35, 0.55    # sun >= DAY_LOW_SUN: share of pixels with B/R above this ...
 BLUE_LOW_RATIO, BLUE_LOW_FULL = 1.50, 0.30    # ... (twilight / low sun: the sky is bluer than the cloud only by more)
+DAY_HAZE_ALLOWANCE = 0.10                     # by day the relative map is capped by the share of pale pixels, less this much haze
 DAY_LOW_SUN = 6.0
 NIGHT_MIN_SUN = -12.0
 NIGHT_COLOUR_CLEAR, NIGHT_COLOUR_CLOUD = 1.15, 0.90   # median B/R: a clear (moon-)lit sky is blue, cloud lit by town glow is not
@@ -387,8 +388,13 @@ def analyze_cloud_cover(
     if not legacy and cm["feat"] is not None:
         cc_env = cc
         cc, rule = sky_state_cover(cm["feat"], sun_elev)
-        if rule != "night":
-            cc = max(cc, cc_env)  # by day the relative map still sees broken cloud in an otherwise blue sky
+        if rule == "day":
+            # The relative map sees broken cloud in a blue sky, but its smooth envelope cannot follow the haze ring around
+            # the sun and flags paler-but-blue clear sky too: it may add no more than the share of sky that is not blue.
+            pale = _ramp(1.0 - cm["feat"]["blue_day"], DAY_HAZE_ALLOWANCE, 1.0)
+            cc = max(cc, min(cc_env, pale))
+        elif rule == "twilight":
+            cc = max(cc, cc_env)
         result.update(rule=rule, cloud_env_pct=round(100.0 * cc_env, 1), **{k: round(v, 3) for k, v in cm["feat"].items()})
     elif day_abs and not night and cm["br_p90"] is not None:
         blue = DAY_BLUE_P90 + (DAY_BLUE_DUSK if sun_elev < 0.0 else 0.0)

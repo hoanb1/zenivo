@@ -8,6 +8,7 @@ All notable changes to Zenivo are recorded here. The format follows
 
 ### Fixed
 - Cloud cover is now sampled by the background capture thread every analysis interval, not only while someone has the page open. Before, a station with no viewer (the mini-PC: 8 samples in 24 h, none from 06:33 to 19:20) had holes in the cloud history ("No samples"), and the cloud state and its 5-sample median stayed frozen or stale until the next viewer arrived.
+- Cloud cover by day: an almost clear sky no longer reads about 40 %. The relative colour map flagged the paler but still blue haze around the sun as cloud; it can now add no more than the share of sky that is not clearly blue (less a 10 % haze allowance). On 52 mini-PC frames the clear ones went from 38.7 % on average to 4.0 %; the 70-frame audit is unchanged. Thin broken cloud with blue showing through now reads lower than before.
 
 ## [1.3.0-beta.7] - 2026-12-02
 

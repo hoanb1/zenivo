@@ -186,6 +186,7 @@ if (cloudChart && currentPage === "tab-live") {
                 slot.title = `${lbl} · no data`;
             }
             slot.dataset.lbl = lbl;
+            slot.dataset.t = String(Math.round((b.t0 + b.t1) / 2));
             slot.dataset.val = b.v === null ? "no data" : `${Math.round(b.v)}%`;
             barsEl.appendChild(slot);
         });
@@ -199,6 +200,8 @@ if (cloudChart && currentPage === "tab-live") {
         capL.textContent = slot.dataset.lbl; capR.textContent = slot.dataset.val;
         clearTimeout(capTimer);
         capTimer = setTimeout(() => { capL.textContent = capL.dataset.base || ""; capR.textContent = "now"; }, 3500);
+        // A bar with data opens the replay at that time, like a click on the line chart
+        if (slot.dataset.val !== "no data") openFrameAt(Number(slot.dataset.t), null);
     });
     function renderCloudChart() {
         renderCloudBars();

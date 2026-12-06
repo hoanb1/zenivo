@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
     <link rel="stylesheet" href="/static/tokens.css?v=20261203k">
-    <link rel="stylesheet" href="/style.css?v=20261203k">
+    <link rel="stylesheet" href="/style.css?v=20261206a">
     <script>try{if(JSON.parse(localStorage.getItem("allsky.ui.prefs.v1")||"{}").nightVision)document.documentElement.setAttribute("data-theme","red")}catch(e){}</script>
 </head>
 <body class="dark-mode">
@@ -240,20 +240,20 @@
                             <button class="btn-range" data-hours="720">30d</button>
                         </div>
                     </div>
-                    <div class="cloud-summary" id="cloud-summary" hidden>
+                    <div class="cloud-summary" id="cloud-summary">
                         <span>Mean <strong id="cloud-mean">--</strong></span>
                         <span>Clear time <strong id="cloud-clear">--</strong></span>
                         <span>Range <strong id="cloud-range">--</strong></span>
                         <span>Samples <strong id="cloud-samples">--</strong></span>
                     </div>
-                    <div class="cloud-chart-wrap" id="cloud-chart-wrap" hidden>
+                    <div class="cloud-chart-wrap" id="cloud-chart-wrap">
                         <svg id="cloud-chart" role="img" aria-label="Cloud cover percentage over time"></svg>
                         <div class="cloud-tooltip hidden" id="cloud-tooltip"></div>
                     </div>
                     <div class="ds-empty cloud-empty hidden" id="cloud-empty"><svg class="ds-icon" aria-hidden="true"><use href="/static/icons.svg#i-cloud"></use></svg><span class="ds-empty__title">No samples</span></div>
                     <div class="cloud-bars" id="cloud-bars" role="img" aria-label="Cloud cover per time bin"></div>
                     <div class="cloud-bars-cap" id="cloud-bars-cap"><span id="cloud-cap-l"></span><span id="cloud-cap-r">now</span></div>
-                    <div class="cloud-caption" id="cloud-caption" hidden>Now <strong id="cloud-now">--</strong> / Avg <span id="cloud-avg-label">24h</span> <strong id="cloud-avg">--</strong></div>
+                    <div class="cloud-caption" id="cloud-caption">Now <strong id="cloud-now">--</strong> / Avg <span id="cloud-avg-label">24h</span> <strong id="cloud-avg">--</strong></div>
 
                     <div class="frame-viewer hidden" id="frame-viewer" role="dialog" aria-modal="true" aria-label="Archived frame">
                         <div class="fv-box">
@@ -1306,7 +1306,7 @@
     <script defer src="/static/app/05b-sky-reticle.js?v=20261204q"></script>
     <script defer src="/static/app/05c-aircraft-overlay.js?v=20261204q"></script>
     <script defer src="/static/app/06-telemetry.js?v=20261204q"></script>
-    <script defer src="/static/app/07-cloud.js?v=20261204q"></script>
+    <script defer src="/static/app/07-cloud.js?v=20261206a"></script>
     <script defer src="/static/app/08-gallery-adsb.js?v=20261204q"></script>
     <script defer src="/static/app/08b-events-live.js?v=20261204q"></script>
     <script defer src="/static/app/08c-adsb-settings.js?v=20261204q"></script>

@@ -22,6 +22,10 @@ Guest view of a temporary demo instance, not a real station: the station is fict
 (catalogue star positions), the `DEMO` aircraft are made up, satellite orbits are public data, and the coordinate
 readouts were removed from the two 3D views.
 
+<p align="center">
+  <img src="docs/screenshots/tour.gif" alt="Zenivo tour: live view, sky view, overhead aircraft and satellites, Satellites 3D, Flights 3D and the archive with timelapse, keogram and startrails (demo data)" width="720">
+</p>
+
 | Live view & overlays | WebGL observer sky view |
 | :---: | :---: |
 | ![Zenivo live view with constellation overlays, aircraft markers and the Overhead now panel, demo data](docs/screenshots/live.webp) | ![Zenivo WebGL observer sky view with constellations and aircraft, demo data](docs/screenshots/sky.webp) |

@@ -6,6 +6,11 @@ All notable changes to Zenivo are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0-beta.9] - 2026-12-06
+
+### Fixed
+- Live page: the cloud history line chart (with its event lane) is visible again on screens 640 px and wider, so a click on it opens the frame replay as in earlier versions. It had been hidden at every width, leaving only the caption-only bars. On phones, tapping a bar now also opens the replay at that time.
+
 ## [1.3.0-beta.8] - 2026-12-06
 
 ### Fixed

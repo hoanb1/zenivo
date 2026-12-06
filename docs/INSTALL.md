@@ -124,6 +124,19 @@ The server binds to `127.0.0.1` (this machine only) by default. Add `--host 0.0.
 
 Stop it with Ctrl+C, then install the service as described below.
 
+## Docker
+
+For a quick try, or a simulator-only run on Windows or macOS:
+
+```bash
+docker compose up -d
+docker compose exec zenivo cat data/admin_setup_code.txt   # one-time admin setup code
+```
+
+It listens on `127.0.0.1:8080` only; data lives in the `zenivo-data` volume. The camera is chosen with `ZENIVO_CAMERA`
+(default `simulator`). For a USB camera on Linux, uncomment the `devices` and `group_add` lines in `docker-compose.yml` and set
+`ZENIVO_CAMERA=v4l2`. Publishing the port on the LAN sends the admin password over plain HTTP: see [SECURITY.md](SECURITY.md).
+
 ## Camera access
 
 | Camera | What to do |

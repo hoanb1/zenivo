@@ -96,6 +96,21 @@ See [docs/INSTALL.md](docs/INSTALL.md), then [docs/FIRST_RUN.md](docs/FIRST_RUN.
 - `ffmpeg` for timelapse videos (Zenivo falls back to OpenCV without it).
 - About 8 GB of free disk space for the default retention policy.
 
+## Try it in 2 minutes (Docker, no camera)
+
+```bash
+git clone https://github.com/hoanb1/zenivo.git && cd zenivo
+docker compose up -d
+```
+
+Open `http://127.0.0.1:8080/` (simulated sky, no camera needed). To set the admin password, read the one-time setup code with
+`docker compose exec zenivo cat data/admin_setup_code.txt` and enter it at `/login`. Windows and macOS users can run it this way too
+(simulator only; real cameras need Linux).
+
+**Tell us how it went:** share your setup in [GitHub Discussions](https://github.com/hoanb1/zenivo/discussions) ("Show and tell"),
+or fill in the [tester report](https://github.com/hoanb1/zenivo/issues/new?template=tester-report.yml).
+It takes a minute and helps a lot.
+
 ## Quick start (simulator, no camera)
 
 Python 3.10 or newer on Linux (the camera backends are Linux only):

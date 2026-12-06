@@ -36,3 +36,22 @@ jobs:
         run: python scripts/sync_nav.py --check
       - name: Tests
         run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t zenivo:ci .
+      - name: Run and check /api/version
+        run: |
+          docker run -d --name zenivo-ci -p 127.0.0.1:8080:8080 zenivo:ci
+          ok=0
+          for i in $(seq 1 40); do
+            if curl -fsS -m 3 http://127.0.0.1:8080/api/version | grep -q Zenivo; then ok=1; break; fi
+            sleep 3
+          done
+          docker logs zenivo-ci 2>&1 | tail -n 30
+          docker rm -f zenivo-ci
+          test "$ok" = 1

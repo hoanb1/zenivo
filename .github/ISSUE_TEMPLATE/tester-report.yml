@@ -1,0 +1,39 @@
+name: Tester report
+description: Tell us how installing and running Zenivo went (good or bad)
+labels: [tester-report]
+body:
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options: [Docker, install.sh, By hand (venv), Other]
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and hardware
+      description: For example Raspberry Pi 5 with Raspberry Pi OS, or a Windows PC with Docker Desktop.
+    validations:
+      required: true
+  - type: input
+    id: camera
+    attributes:
+      label: Camera
+      description: rts5869, picamera, zwo, qhy, v4l2, simulator, or other.
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked
+  - type: textarea
+    id: failed
+    attributes:
+      label: What did not work
+      description: Remove anything private (tokens, your position) from logs.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From `/api/version`.
+    validations:
+      required: true

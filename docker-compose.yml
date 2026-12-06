@@ -1,0 +1,21 @@
+services:
+  zenivo:
+    build: .
+    image: zenivo:local
+    restart: unless-stopped
+    ports:
+      # Local machine only. To open it on your LAN use "8080:8080" instead, but read docs/SECURITY.md first:
+      # the admin password travels over plain HTTP, so put HTTPS (reverse proxy or tunnel) in front on any shared network.
+      - "127.0.0.1:8080:8080"
+    environment:
+      - ZENIVO_CAMERA=simulator
+    volumes:
+      - zenivo-data:/app/data
+    # Real USB camera (Linux only): uncomment, and set ZENIVO_CAMERA=v4l2 above.
+    # devices:
+    #   - /dev/video0:/dev/video0
+    # group_add:
+    #   - video
+
+volumes:
+  zenivo-data:
